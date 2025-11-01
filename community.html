@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - KrishiLink</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Hero Section Styles */
+        
+        .hero {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: white;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2em;
+            font-weight: bold;
+            color: #4ee653;
+        }
+
+        .stat-label {
+            color: white;
+            font-size: 0.9em;
+        }
+
+        /* Community Page Specific Styles */
+        .community-container {
+            padding: 30px 0;
+        }
+
+        .users-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .user-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .user-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            object-fit: cover;
+        }
+
+        .user-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .user-title {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .user-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: #2c5282;
+        }
+
+        .connect-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .connect-btn:hover {
+            background-color: #388E3C;
+        }
+
+        .connected {
+            background-color: #90A4AE;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html"><img src="images/logo.png" alt="KrishiLink Logo"> KrishiLink</a>
+            </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="machinery.html">Machinery</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="community.html" class="active">Community</a></li>
+                    <li><a href="tutors.html">Tutors</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                </ul>
+                <div class="auth-buttons" id="auth-buttons">
+                    <a href="login.html" class="btn btn-secondary">Log In</a>
+                    <a href="register.html" class="btn btn-primary">Sign Up</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Connect with Fellow Farmers</h1>
+                <p>Join our thriving community of farmers, experts, and agricultural enthusiasts. Share knowledge, build connections, and grow together in a supportive environment.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">5000+</span>
+                        <span class="stat-label">Active Members</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Expert Farmers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Knowledge Shares</span>
+                    </div>
+                </div>
+                <a href="register.html" class="btn btn-primary">Join Our Community</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="community-container container">
+        <h1>Community Members</h1>
+        <div class="users-grid">
+            <!-- Dummy User 1 -->
+            <div class="user-card">
+                <img src="images/farmer.jpg" alt="John Doe" class="user-avatar">
+                <h3 class="user-name">John Doe</h3>
+                <p class="user-title">Organic Farmer</p>
+                <div class="user-stats">
+                    <div class="stat">
+                        <div class="stat-value">150</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">2.5k</div>
+                        <div class="stat-label">Followers</div>
+                    </div>
+                </div>
+                <button class="connect-btn">Connect</button>
+            </div>
+
+            <!-- Dummy User 2 -->
+            <div class="user-card">
+                <img src="images/farmer2.webp" alt="Sarah Smith" class="user-avatar">
+                <h3 class="user-name">Sarah Smith</h3>
+                <p class="user-title">Agricultural Expert</p>
+                <div class="user-stats">
+                    <div class="stat">
+                        <div class="stat-value">89</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">1.8k</div>
+                        <div class="stat-label">Followers</div>
+                    </div>
+                </div>
+                <button class="connect-btn">Connect</button>
+            </div>
+
+            <!-- Dummy User 3 -->
+            <div class="user-card">
+                <img src="images/farmer using tech.jpg" alt="Mike Johnson" class="user-avatar">
+                <h3 class="user-name">Mike Johnson</h3>
+                <p class="user-title">Tech Farmer</p>
+                <div class="user-stats">
+                    <div class="stat">
+                        <div class="stat-value">245</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">3.2k</div>
+                        <div class="stat-label">Followers</div>
+                    </div>
+                </div>
+                <button class="connect-btn">Connect</button>
+            </div>
+
+            <!-- Dummy User 4 -->
+            <div class="user-card">
+                <img src="images/farming.jpg" alt="Emily Brown" class="user-avatar">
+                <h3 class="user-name">Emily Brown</h3>
+                <p class="user-title">Sustainable Farming Expert</p>
+                <div class="user-stats">
+                    <div class="stat">
+                        <div class="stat-value">178</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">2.1k</div>
+                        <div class="stat-label">Followers</div>
+                    </div>
+                </div>
+                <button class="connect-btn">Connect</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="machinery.html">Machinery Rental</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Learn</h3>
+                    <ul>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="tutorials.html">Video Tutorials</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="login.html">Log In</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="profile.html">My Profile</a></li>
+                        <li><a href="settings.html">Settings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Subscribe to our Newsletter</h3>
+                    <p>Stay updated with farming tips, new courses, and community events</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 KrishiLink. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Check authentication state and update UI accordingly
+        document.addEventListener('DOMContentLoaded', async function() {
+            const authButtons = document.getElementById('auth-buttons');
+            const userCards = document.querySelectorAll('.user-card');
+
+            // Update UI based on authentication state
+            async function updateUI() {
+                const isUserLoggedIn = isLoggedIn();
+                if (isUserLoggedIn) {
+                    const userData = await getCurrentUser();
+                    if (userData) {
+                        authButtons.innerHTML = `
+                            <a href="profile.html" class="btn btn-secondary">My Profile</a>
+                            <button onclick="handleLogout()" class="btn btn-primary">Log Out</button>
+                        `;
+                    }
+                } else {
+                    authButtons.innerHTML = `
+                        <a href="login.html" class="btn btn-secondary">Log In</a>
+                        <a href="register.html" class="btn btn-primary">Sign Up</a>
+                    `;
+                }
+            }
+
+            // Handle connect button functionality
+            document.querySelectorAll('.connect-btn').forEach(button => {
+                button.addEventListener('click', async function() {
+                    if (!isLoggedIn()) {
+                        window.location.href = 'login.html';
+                        return;
+                    }
+
+                    if (this.classList.contains('connected')) {
+                        this.textContent = 'Connect';
+                        this.classList.remove('connected');
+                    } else {
+                        this.textContent = 'Connected';
+                        this.classList.add('connected');
+                    }
+                });
+            });
+
+            // Handle logout
+            window.handleLogout = function() {
+                removeToken();
+                window.location.href = 'login.html';
+            };
+
+            // Initial UI update
+            await updateUI();
+        });
+    </script>
+</body>
+</html>

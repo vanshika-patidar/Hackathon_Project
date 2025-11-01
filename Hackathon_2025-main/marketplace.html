@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - KrishiLink</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Marketplace Page Specific Styles */
+        .page-banner {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/marketplace2.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .page-banner h1 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .search-filters {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 50px;
+        }
+        
+        .search-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .filter-group input, .filter-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .search-btn {
+            padding: 12px 20px;
+            background-color: #2c7744;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            height: 45px;
+        }
+        
+        .search-btn:hover {
+            background-color: #1e5631;
+        }
+        
+        .marketplace-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 30px;
+        }
+        
+        .marketplace-tab {
+            padding: 15px 30px;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .marketplace-tab.active {
+            color: #2c7744;
+        }
+        
+        .marketplace-tab.active:after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #2c7744;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-item:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #f39c12;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-details {
+            padding: 20px;
+        }
+        
+        .product-details h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .product-price {
+            color: #2c7744;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .product-seller {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .seller-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 10px;
+        }
+        
+        .seller-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .seller-name {
+            font-weight: 600;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .add-product {
+            text-align: center;
+            margin: 50px 0;
+        }
+        
+        .add-product h2 {
+            margin-bottom: 20px;
+        }
+        
+        .add-product p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .how-it-works {
+            background-color: #f9f9f9;
+            padding: 80px 0;
+        }
+        
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .step-item {
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #e6f4ea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #2c7744;
+            font-size: 2rem;
+        }
+        
+        .step-item h3 {
+            margin-bottom: 15px;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .pagination a {
+            display: inline-block;
+            padding: 8px 16px;
+            margin: 0 5px;
+            border-radius: 5px;
+            background-color: #f5f5f5;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination a:hover, .pagination a.active {
+            background-color: #2c7744;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png" alt="KrishiLink Logo"> KrishiLink</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="machinery.html">Machinery</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="community.html">Community</a></li>
+                    <li><a href="tutors.html">Tutors</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <!-- <li><a href="profile.html">My Profile</a></li> -->
+                </ul>
+            </nav>
+            <div class="search-bar">
+                <input type="text" placeholder="Search...">
+                <button type="button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Log In</a>
+                <a href="register.html" class="btn btn-primary">Register</a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Marketplace</h1>
+            <p>Buy and sell farm produce directly with farmers and buyers</p>
+        </div>
+    </section>
+
+    <!-- Search and Filters -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-filters">
+                <div class="search-row">
+                    <div class="filter-group">
+                        <label for="product-search">Search Products</label>
+                        <input type="text" id="product-search" placeholder="What are you looking for?">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="location-filter">Location</label>
+                        <select id="location-filter">
+                            <option value="all">All Locations</option>
+                            <option value="north">North Region</option>
+                            <option value="south">South Region</option>
+                            <option value="east">East Region</option>
+                            <option value="west">West Region</option>
+                            <option value="central">Central Region</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="category-filter">Category</label>
+                        <select id="category-filter">
+                            <option value="all">All Categories</option>
+                            <option value="grains">Grains & Cereals</option>
+                            <option value="fruits">Fruits</option>
+                            <option value="vegetables">Vegetables</option>
+                            <option value="dairy">Dairy Products</option>
+                            <option value="other">Other Products</option>
+                        </select>
+                    </div>
+                    
+                    <button class="search-btn" onclick="searchProducts()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Tabs -->
+    <section class="marketplace-section">
+        <div class="container">
+            <div class="marketplace-tabs">
+                <div class="marketplace-tab active" onclick="showTab('buy')">Buy Products</div>
+                <div class="marketplace-tab" onclick="showTab('sell')">Sell Products</div>
+            </div>
+            
+            <!-- Buy Products Tab -->
+            <div id="buy-tab" class="tab-content active">
+                <h2 class="section-title">Available Products</h2>
+                <p class="section-subtitle">Browse and purchase quality farm produce directly from farmers</p>
+                
+                <div class="product-grid">
+                    <!-- Product Item 1 -->
+                    <div class="product-item" data-location="north" data-category="grains">
+                        <div class="product-image">
+                            <img src="images/wheat.jpg" alt="Organic Wheat">
+                            <span class="product-tag">ORGANIC</span>
+                        </div>
+                        <div class="product-details">
+                            <h3>Organic Wheat</h3>
+                            <div class="product-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> North Region</span>
+                                <span><i class="fas fa-weight"></i> 50kg minimum</span>
+                            </div>
+                            <p class="product-price">$0.80/kg</p>
+                            <div class="product-seller">
+                                <div class="seller-avatar">
+                                    <img src="images/farmer1.jpg" alt="Farmer John">
+                                </div>
+                                <span class="seller-name">Farmer John</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="product-details.html" class="btn-small">View Details</a>
+                                <a href="product-purchase.html" class="btn-small">Buy Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Item 2 -->
+                    <div class="product-item" data-location="south" data-category="fruits">
+                        <div class="product-image">
+                            <img src="images/chickpea.jpg" alt="Chikpea">
+                            <span class="product-tag">Dry</span>
+                        </div>
+                        <div class="product-details">
+                            <h3>Chickpeas</h3>
+                            <div class="product-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> South Region</span>
+                                <span><i class="fas fa-weight"></i> 10kg minimum</span>
+                            </div>
+                            <p class="product-price">$1.50/kg</p>
+                            <div class="product-seller">
+                                <div class="seller-avatar">
+                                    <img src="images/farmer2.jpg" alt="Farmer Sarah">
+                                </div>
+                                <span class="seller-name">Farmer Sarah</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="product-details.html" class="btn-small">View Details</a>
+                                <a href="product-purchase.html" class="btn-small">Buy Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Item 3 -->
+                    <div class="product-item" data-location="east" data-category="vegetables">
+                        <div class="product-image">
+                            <img src="images/cowpeas.jpg" alt="Cowpeas">
+                            <span class="product-tag">ORGANIC</span>
+                        </div>
+                        <div class="product-details">
+                            <h3>Cowpeas</h3>
+                            <div class="product-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> East Region</span>
+                                <span><i class="fas fa-weight"></i> 5kg minimum</span>
+                            </div>
+                            <p class="product-price">$2.20/kg</p>
+                            <div class="product-seller">
+                                <div class="seller-avatar">
+                                    <img src="images/farmer3.jpg" alt="Farmer Mike">
+                                </div>
+                                <span class="seller-name">Farmer Mike</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="product-details.html" class="btn-small">View Details</a>
+                                <a href="product-purchase.html" class="btn-small">Buy Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Item 4 -->
+                    <div class="product-item" data-location="west" data-category="dairy">
+                        <div class="product-image">
+                            <img src="images/green gram.jpg" alt="green gram">
+                            <span class="product-tag">FRESH</span>
+                        </div>
+                        <div class="product-details">
+                            <h3>Green gram</h3>
+                            <div class="product-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> West Region</span>
+                                <span><i class="fas fa-weight"></i> 5L minimum</span>
+                            </div>
+                            <p class="product-price">$1.20/L</p>
+                            <div class="product-seller">
+                                <div class="seller-avatar">
+                                    <img src="images/farmer4.jpg" alt="Farmer Lisa">
+                                </div>
+                                <span class="seller-name">Farmer Lisa</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="product-details.html" class="btn-small">View Details</a>
+                                <a href="product-purchase.html" class="btn-small">Buy Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Item 5 -->
+                    <div class="product-item" data-location="central" data-category="grains">
+                        <div class="product-image">
+                            <img src="images/rice1.jpg" alt="Rice">
+                            <span class="product-tag">GOOD QUALITY</span>
+                        </div>
+                        <div class="product-details">
+                            <h3>Rice</h3>
+                            <div class="product-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> Central Region</span>
+                                <span><i class="fas fa-weight"></i> 25kg minimum</span>
+                            </div>
+                            <p class="product-price">$1.80/kg</p>
+                            <div class="product-seller">
+                                <div class="seller-avatar">
+                                    <img src="images/farmer5.jpg" alt="Farmer David">
+                                </div>
+                                <span class="seller-name">Farmer David</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="product-details.html" class="btn-small">View Details</a>
+                                <a href="product-purchase.html" class="btn-small">Buy Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Item 6 -->
+                    <div class="product-item" data-location="north" data-category="vegetables">
+                        <div class="product-image">
+                            <img src="images/potatoes.jpg" alt="Fresh Potatoes">
+                            <span class="product-tag">FRESH</span>
+                        </div>
+                        <div class="product-details">
+                            <h3>Fresh Potatoes</h3>
+                            <div class="product-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> North Region</span>
+                                <span><i class="fas fa-weight"></i> 10kg minimum</span>
+                            </div>
+                            <p class="product-price">$0.90/kg</p>
+                            <div class="product-seller">
+                                <div class="seller-avatar">
+                                    <img src="images/farmer6.jpg" alt="Farmer Robert">
+                                </div>
+                                <span class="seller-name">Farmer Robert</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="product-details.html" class="btn-small">View Details</a>
+                                <a href="product-purchase.html" class="btn-small">Buy Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <a href="#" class="active">1</a>
+                    <a href="#">2</a>
+                    <a href="#">3</a>
+                    <a href="#">4</a>
+                    <a href="#">5</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+            
+            <!-- Sell Products Tab (Hidden by default) -->
+            <div id="sell-tab" class="tab-content" style="display: none;">
+                <h2 class="section-title">Sell Your Products</h2>
+                <p class="section-subtitle">List your farm produce and connect with buyers directly</p>
+                
+                <div class="add-product">
+                    <h2>List Your Farm Produce</h2>
+                    <p>Do you have farm produce to sell? List your products on our marketplace and connect with buyers directly. Set your own prices and terms, and manage your sales efficiently.</p>
+                    <a href="add-product.html" class="btn btn-primary">Add New Product</a>
+                </div>
+                
+                <h3 class="section-title">Your Listed Products</h3>
+                <p class="section-subtitle">Manage your product listings and track sales</p>
+                
+                <div class="product-grid">
+                    <!-- No products message (shown when user has no listings) -->
+                    <div class="no-products" style="grid-column: 1 / -1; text-align: center; padding: 50px;">
+                        <i class="fas fa-seedling" style="font-size: 3rem; color: #ddd; margin-bottom: 20px;"></i>
+                        <h3>No Products Listed Yet</h3>
+                        <p>You haven't listed any products for sale yet. Click the button above to add your first product.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How Our Marketplace Works</h2>
+            <p class="section-subtitle">Connecting farmers and buyers directly</p>
+            
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Create Account</h3>
+                    <p>Sign up as a farmer or buyer to access our marketplace features.</p>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-icon">
+                        <i class="fas fa-list-alt"></i>
+                    </div>
+                    <h3>List or Browse</h3>
+                    <p>List your products for sale or browse available products from farmers.</p>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Connect & Negotiate</h3>
+                    <p>Connect with sellers or buyers and negotiate terms directly.</p>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Complete Transaction</h3>
+                    <p>Finalize the deal and arrange for pickup or delivery of products.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="machinery.html">Machinery Rental</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Learn</h3>
+                    <ul>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="tutorials.html">Video Tutorials</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="login.html">Log In</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="profile.html">My Profile</a></li>
+                        <li><a href="settings.html">Settings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Subscribe to our Newsletter</h3>
+                    <p>Stay updated with farming tips, new courses, and community events</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 KrishiLink. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Tab switching functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.marketplace-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show the selected tab content
+            document.getElementById(tabName + '-tab').style.display = 'block';
+            
+            // Add active class to the clicked tab
+            event.currentTarget.classList.add('active');
+        }
+        
+        // Product search functionality
+        function searchProducts() {
+            const searchInput = document.getElementById('product-search').value.toLowerCase();
+            const locationFilter = document.getElementById('location-filter').value;
+            const categoryFilter = document.getElementById('category-filter').value;
+            
+            const productItems = document.querySelectorAll('.product-item');
+            
+            productItems.forEach(item => {
+                const title = item.querySelector('h3').textContent.toLowerCase();
+                const location = item.getAttribute('data-location');
+                const category = item.getAttribute('data-category');
+                
+                const matchesSearch = title.includes(searchInput);
+                const matchesLocation = locationFilter === 'all' || location === locationFilter;
+                const matchesCategory = categoryFilter === 'all' || category === categoryFilter;
+                
+                if (matchesSearch && matchesLocation && matchesCategory) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

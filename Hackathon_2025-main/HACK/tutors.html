@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutors - FarmerEdu</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Tutors Page Specific Styles */
+        .page-banner {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/tutors-banner.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .page-banner h1 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .search-filters {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 50px;
+        }
+        
+        .search-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .filter-group input, .filter-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .search-btn {
+            padding: 12px 20px;
+            background-color: #2c7744;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            height: 45px;
+        }
+        
+        .search-btn:hover {
+            background-color: #1e5631;
+        }
+        
+        .tutors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .tutor-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .tutor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tutor-header {
+            position: relative;
+        }
+        
+        .tutor-cover {
+            height: 100px;
+            background-color: #2c7744;
+        }
+        
+        .tutor-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            overflow: hidden;
+            position: absolute;
+            bottom: -50px;
+            left: 20px;
+        }
+        
+        .tutor-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .tutor-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #f39c12;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .tutor-details {
+            padding: 60px 20px 20px;
+        }
+        
+        .tutor-name {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .tutor-title {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .tutor-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .tutor-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .tutor-stat-value {
+            font-weight: 700;
+            color: #2c7744;
+        }
+        
+        .tutor-stat-label {
+            color: #666;
+            font-size: 0.8rem;
+        }
+        
+        .tutor-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .tutor-tag {
+            background-color: #e6f4ea;
+            color: #2c7744;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .tutor-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .become-tutor {
+            text-align: center;
+            margin: 50px 0;
+        }
+        
+        .become-tutor h2 {
+            margin-bottom: 20px;
+        }
+        
+        .become-tutor p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .featured-tutors {
+            background-color: #f9f9f9;
+            padding: 80px 0;
+        }
+        
+        .featured-tutors .tutors-grid {
+            margin-top: 30px;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .pagination a {
+            display: inline-block;
+            padding: 8px 16px;
+            margin: 0 5px;
+            border-radius: 5px;
+            background-color: #f5f5f5;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination a:hover, .pagination a.active {
+            background-color: #2c7744;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png" alt="FarmerEdu Logo"> FarmerEdu</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="machinery.html">Machinery</a></li>
+                    <li><a href="marketplace.html">Buyers</a></li>
+                    <li><a href="tutors.html">Tutors</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="profile.html">My Profile</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Log In</a>
+                <a href="register.html" class="btn btn-primary">Register</a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Expert Tutors</h1>
+            <p>Connect with experienced farmers and agricultural experts</p>
+        </div>
+    </section>
+
+    <!-- Search and Filters -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-filters">
+                <div class="search-row">
+                    <div class="filter-group">
+                        <label for="tutor-search">Search Tutors</label>
+                        <input type="text" id="tutor-search" placeholder="Search by name or expertise">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="location-filter">Location</label>
+                        <select id="location-filter">
+                            <option value="all">All Locations</option>
+                            <option value="north">North Region</option>
+                            <option value="south">South Region</option>
+                            <option value="east">East Region</option>
+                            <option value="west">West Region</option>
+                            <option value="central">Central Region</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="expertise-filter">Expertise</label>
+                        <select id="expertise-filter">
+                            <option value="all">All Expertise</option>
+                            <option value="organic">Organic Farming</option>
+                            <option value="livestock">Livestock Management</option>
+                            <option value="crops">Crop Production</option>
+                            <option value="tech">Agricultural Technology</option>
+                            <option value="business">Farm Business</option>
+                        </select>
+                    </div>
+                    
+                    <button class="search-btn" onclick="searchTutors()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutors Listings -->
+    <section class="tutors-listings">
+        <div class="container">
+            <h2 class="section-title">Available Tutors</h2>
+            <p class="section-subtitle">Connect with experienced farmers and agricultural experts</p>
+            
+            <div class="tutors-grid">
+                <!-- Tutor Card 1 -->
+                <div class="tutor-card" data-location="north" data-expertise="organic">
+                    <div class="tutor-header">
+                        <div class="tutor-cover"></div>
+                        <div class="tutor-avatar">
+                            <img src="images/tutor1.jpg" alt="John Smith">
+                        </div>
+                        <span class="tutor-badge">TOP RATED</span>
+                    </div>
+                    <div class="tutor-details">
+                        <h3 class="tutor-name">John Smith</h3>
+                        <p class="tutor-title">Organic Farming Specialist</p>
+                        
+                        <div class="tutor-stats">
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">4.9</span>
+                                <span class="tutor-stat-label">Rating</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">15</span>
+                                <span class="tutor-stat-label">Courses</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">1.2k</span>
+                                <span class="tutor-stat-label">Students</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutor-tags">
+                            <span class="tutor-tag">Organic Farming</span>
+                            <span class="tutor-tag">Soil Health</span>
+                            <span class="tutor-tag">Certification</span>
+                        </div>
+                        
+                        <div class="tutor-actions">
+                            <a href="tutor-profile.html" class="btn-small">View Profile</a>
+                            <a href="tutor-contact.html" class="btn-small">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tutor Card 2 -->
+                <div class="tutor-card" data-location="south" data-expertise="livestock">
+                    <div class="tutor-header">
+                        <div class="tutor-cover"></div>
+                        <div class="tutor-avatar">
+                            <img src="images/tutor2.jpg" alt="Sarah Johnson">
+                        </div>
+                        <span class="tutor-badge">EXPERT</span>
+                    </div>
+                    <div class="tutor-details">
+                        <h3 class="tutor-name">Sarah Johnson</h3>
+                        <p class="tutor-title">Livestock Management Expert</p>
+                        
+                        <div class="tutor-stats">
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">4.8</span>
+                                <span class="tutor-stat-label">Rating</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">12</span>
+                                <span class="tutor-stat-label">Courses</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">950</span>
+                                <span class="tutor-stat-label">Students</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutor-tags">
+                            <span class="tutor-tag">Livestock</span>
+                            <span class="tutor-tag">Animal Health</span>
+                            <span class="tutor-tag">Dairy</span>
+                        </div>
+                        
+                        <div class="tutor-actions">
+                            <a href="tutor-profile.html" class="btn-small">View Profile</a>
+                            <a href="tutor-contact.html" class="btn-small">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tutor Card 3 -->
+                <div class="tutor-card" data-location="east" data-expertise="crops">
+                    <div class="tutor-header">
+                        <div class="tutor-cover"></div>
+                        <div class="tutor-avatar">
+                            <img src="images/tutor3.jpg" alt="Michael Chen">
+                        </div>
+                        <span class="tutor-badge">VERIFIED</span>
+                    </div>
+                    <div class="tutor-details">
+                        <h3 class="tutor-name">Michael Chen</h3>
+                        <p class="tutor-title">Crop Production Specialist</p>
+                        
+                        <div class="tutor-stats">
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">4.7</span>
+                                <span class="tutor-stat-label">Rating</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">8</span>
+                                <span class="tutor-stat-label">Courses</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">720</span>
+                                <span class="tutor-stat-label">Students</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutor-tags">
+                            <span class="tutor-tag">Crop Rotation</span>
+                            <span class="tutor-tag">Pest Management</span>
+                            <span class="tutor-tag">Irrigation</span>
+                        </div>
+                        
+                        <div class="tutor-actions">
+                            <a href="tutor-profile.html" class="btn-small">View Profile</a>
+                            <a href="tutor-contact.html" class="btn-small">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tutor Card 4 -->
+                <div class="tutor-card" data-location="west" data-expertise="tech">
+                    <div class="tutor-header">
+                        <div class="tutor-cover"></div>
+                        <div class="tutor-avatar">
+                            <img src="images/tutor4.jpg" alt="Lisa Rodriguez">
+                        </div>
+                        <span class="tutor-badge">NEW</span>
+                    </div>
+                    <div class="tutor-details">
+                        <h3 class="tutor-name">Lisa Rodriguez</h3>
+                        <p class="tutor-title">Agricultural Technology Expert</p>
+                        
+                        <div class="tutor-stats">
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">4.9</span>
+                                <span class="tutor-stat-label">Rating</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">6</span>
+                                <span class="tutor-stat-label">Courses</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">480</span>
+                                <span class="tutor-stat-label">Students</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutor-tags">
+                            <span class="tutor-tag">Precision Ag</span>
+                            <span class="tutor-tag">Drones</span>
+                            <span class="tutor-tag">IoT</span>
+                        </div>
+                        
+                        <div class="tutor-actions">
+                            <a href="tutor-profile.html" class="btn-small">View Profile</a>
+                            <a href="tutor-contact.html" class="btn-small">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tutor Card 5 -->
+                <div class="tutor-card" data-location="central" data-expertise="business">
+                    <div class="tutor-header">
+                        <div class="tutor-cover"></div>
+                        <div class="tutor-avatar">
+                            <img src="images/tutor5.jpg" alt="David Wilson">
+                        </div>
+                        <span class="tutor-badge">TOP RATED</span>
+                    </div>
+                    <div class="tutor-details">
+                        <h3 class="tutor-name">David Wilson</h3>
+                        <p class="tutor-title">Farm Business Consultant</p>
+                        
+                        <div class="tutor-stats">
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">4.8</span>
+                                <span class="tutor-stat-label">Rating</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">10</span>
+                                <span class="tutor-stat-label">Courses</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">850</span>
+                                <span class="tutor-stat-label">Students</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutor-tags">
+                            <span class="tutor-tag">Farm Finance</span>
+                            <span class="tutor-tag">Marketing</span>
+                            <span class="tutor-tag">Business Planning</span>
+                        </div>
+                        
+                        <div class="tutor-actions">
+                            <a href="tutor-profile.html" class="btn-small">View Profile</a>
+                            <a href="tutor-contact.html" class="btn-small">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tutor Card 6 -->
+                <div class="tutor-card" data-location="north" data-expertise="organic">
+                    <div class="tutor-header">
+                        <div class="tutor-cover"></div>
+                        <div class="tutor-avatar">
+                            <img src="images/tutor6.jpg" alt="Robert Brown">
+                        </div>
+                        <span class="tutor-badge">EXPERT</span>
+                    </div>
+                    <div class="tutor-details">
+                        <h3 class="tutor-name">Robert Brown</h3>
+                        <p class="tutor-title">Sustainable Farming Expert</p>
+                        
+                        <div class="tutor-stats">
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">4.7</span>
+                                <span class="tutor-stat-label">Rating</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">9</span>
+                                <span class="tutor-stat-label">Courses</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">680</span>
+                                <span class="tutor-stat-label">Students</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutor-tags">
+                            <span class="tutor-tag">Sustainability</span>
+                            <span class="tutor-tag">Permaculture</span>
+                            <span class="tutor-tag">Water Conservation</span>
+                        </div>
+                        
+                        <div class="tutor-actions">
+                            <a href="tutor-profile.html" class="btn-small">View Profile</a>
+                            <a href="tutor-contact.html" class="btn-small">Contact</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#">4</a>
+                <a href="#">5</a>
+                <a href="#"><i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Become a Tutor -->
+    <section class="become-tutor">
+        <div class="container">
+            <h2>Become a Tutor</h2>
+            <p>Are you an experienced farmer or agricultural expert? Share your knowledge with the farming community and earn income by becoming a tutor on FarmerEdu.</p>
+            <a href="become-tutor.html" class="btn btn-primary">Apply as Tutor</a>
+        </div>
+    </section>
+
+    <!-- Featured Tutors -->
+    <section class="featured-tutors">
+        <div class="container">
+            <h2 class="section-title">Featured Tutors</h2>
+            <p class="section-subtitle">Our top-rated agricultural experts</p>
+            
+            <div class="tutors-grid">
+                <!-- Featured Tutor 1 -->
+                <div class="tutor-card">
+                    <div class="tutor-header">
+                        <div class="tutor-cover"></div>
+                        <div class="tutor-avatar">
+                            <img src="images/featured-tutor1.jpg" alt="Emily Parker">
+                        </div>
+                        <span class="tutor-badge">FEATURED</span>
+                    </div>
+                    <div class="tutor-details">
+                        <h3 class="tutor-name">Emily Parker</h3>
+                        <p class="tutor-title">Regenerative Agriculture Expert</p>
+                        
+                        <div class="tutor-stats">
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">5.0</span>
+                                <span class="tutor-stat-label">Rating</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">20</span>
+                                <span class="tutor-stat-label">Courses</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">2.5k</span>
+                                <span class="tutor-stat-label">Students</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutor-tags">
+                            <span class="tutor-tag">Regenerative Ag</span>
+                            <span class="tutor-tag">Carbon Farming</span>
+                            <span class="tutor-tag">Soil Biology</span>
+                        </div>
+                        
+                        <div class="tutor-actions">
+                            <a href="tutor-profile.html" class="btn-small">View Profile</a>
+                            <a href="tutor-contact.html" class="btn-small">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Featured Tutor 2 -->
+                <div class="tutor-card">
+                    <div class="tutor-header">
+                        <div class="tutor-cover"></div>
+                        <div class="tutor-avatar">
+                            <img src="images/featured-tutor2.jpg" alt="James Thompson">
+                        </div>
+                        <span class="tutor-badge">FEATURED</span>
+                    </div>
+                    <div class="tutor-details">
+                        <h3 class="tutor-name">James Thompson</h3>
+                        <p class="tutor-title">Agricultural Economics Professor</p>
+                        
+                        <div class="tutor-stats">
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">4.9</span>
+                                <span class="tutor-stat-label">Rating</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">18</span>
+                                <span class="tutor-stat-label">Courses</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">2.1k</span>
+                                <span class="tutor-stat-label">Students</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutor-tags">
+                            <span class="tutor-tag">Ag Economics</span>
+                            <span class="tutor-tag">Market Analysis</span>
+                            <span class="tutor-tag">Farm Policy</span>
+                        </div>
+                        
+                        <div class="tutor-actions">
+                            <a href="tutor-profile.html" class="btn-small">View Profile</a>
+                            <a href="tutor-contact.html" class="btn-small">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Featured Tutor 3 -->
+                <div class="tutor-card">
+                    <div class="tutor-header">
+                        <div class="tutor-cover"></div>
+                        <div class="tutor-avatar">
+                            <img src="images/featured-tutor3.jpg" alt="Maria Garcia">
+                        </div>
+                        <span class="tutor-badge">FEATURED</span>
+                    </div>
+                    <div class="tutor-details">
+                        <h3 class="tutor-name">Maria Garcia</h3>
+                        <p class="tutor-title">Hydroponic Farming Specialist</p>
+                        
+                        <div class="tutor-stats">
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">4.9</span>
+                                <span class="tutor-stat-label">Rating</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">15</span>
+                                <span class="tutor-stat-label">Courses</span>
+                            </div>
+                            <div class="tutor-stat">
+                                <span class="tutor-stat-value">1.8k</span>
+                                <span class="tutor-stat-label">Students</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutor-tags">
+                            <span class="tutor-tag">Hydroponics</span>
+                            <span class="tutor-tag">Vertical Farming</span>
+                            <span class="tutor-tag">Urban Agriculture</span>
+                        </div>
+                        
+                        <div class="tutor-actions">
+                            <a href="tutor-profile.html" class="btn-small">View Profile</a>
+                            <a href="tutor-contact.html" class="btn-small">Contact</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="machinery.html">Machinery Rental</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Learn</h3>
+                    <ul>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="tutorials.html">Video Tutorials</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="login.html">Log In</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="profile.html">My Profile</a></li>
+                        <li><a href="settings.html">Settings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Subscribe to our Newsletter</h3>
+                    <p>Stay updated with farming tips, new courses, and community events</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 FarmerEdu. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Tutor search functionality
+        function searchTutors() {
+            const searchInput = document.getElementById('tutor-search').value.toLowerCase();
+            const locationFilter = document.getElementById('location-filter').value;
+            const expertiseFilter = document.getElementById('expertise-filter').value;
+            
+            const tutorCards = document.querySelectorAll('.tutor-card');
+            
+            tutorCards.forEach(card => {
+                const name = card.querySelector('.tutor-name').textContent.toLowerCase();
+                const title = card.querySelector('.tutor-title').textContent.toLowerCase();
+                const location = card.getAttribute('data-location');
+                const expertise = card.getAttribute('data-expertise');
+                
+                const matchesSearch = name.includes(searchInput) || title.includes(searchInput);
+                const matchesLocation = locationFilter === 'all' || location === locationFilter;
+                const matchesExpertise = expertiseFilter === 'all' || expertise === expertiseFilter;
+                
+                if (matchesSearch && matchesLocation && matchesExpertise) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

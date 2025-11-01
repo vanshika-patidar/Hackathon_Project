@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - FarmerEdu</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Community Page Specific Styles */
+        .page-banner {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/community-banner.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .page-banner h1 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .community-container {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .community-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .post-form-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        
+        .post-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: none;
+            margin-bottom: 15px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .post-attachments {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .post-attachment {
+            display: flex;
+            align-items: center;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .post-attachment:hover {
+            color: #2c7744;
+        }
+        
+        .post-attachment i {
+            margin-right: 5px;
+        }
+        
+        .post-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .post-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .post-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .post-author h3 {
+            margin-bottom: 0;
+            font-size: 1.1rem;
+        }
+        
+        .post-time {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .post-content {
+            margin-bottom: 15px;
+        }
+        
+        .post-image {
+            width: 100%;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        
+        .post-reactions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .post-reaction {
+            display: flex;
+            align-items: center;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .post-reaction:hover {
+            color: #2c7744;
+        }
+        
+        .post-reaction i {
+            margin-right: 5px;
+        }
+        
+        .comments-section {
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        
+        .comment {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .comment-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .comment-content {
+            background-color: #f5f5f5;
+            padding: 10px 15px;
+            border-radius: 10px;
+            flex-grow: 1;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .comment-text {
+            margin-bottom: 5px;
+        }
+        
+        .comment-time {
+            color: #666;
+            font-size: 0.8rem;
+        }
+        
+        .comment-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .comment-form-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .comment-form-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .comment-input-container {
+            flex-grow: 1;
+            position: relative;
+        }
+        
+        .comment-input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            resize: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+        
+        .comment-submit {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #2c7744;
+            cursor: pointer;
+        }
+        
+        .community-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .sidebar-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        
+        .sidebar-card h3 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .trending-topics {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .trending-topic {
+            display: flex;
+            align-items: center;
+        }
+        
+        .trending-topic-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #e6f4ea;
+            color: #2c7744;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        
+        .trending-topic-details h4 {
+            margin-bottom: 0;
+            font-size: 1rem;
+        }
+        
+        .trending-topic-details p {
+            color: #666;
+            font-size: 0.8rem;
+            margin-bottom: 0;
+        }
+        
+        .suggested-groups {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .group-card {
+            display: flex;
+            align-items: center;
+        }
+        
+        .group-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .group-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .group-details h4 {
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        .group-details p {
+            color: #666;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .group-join {
+            background-color: #e6f4ea;
+            color: #2c7744;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .group-join:hover {
+            background-color: #2c7744;
+            color: white;
+        }
+        
+        .upcoming-events {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .event-card {
+            display: flex;
+            align-items: center;
+        }
+        
+        .event-date {
+            width: 50px;
+            height: 50px;
+            background-color: #2c7744;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .event-date-day {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        
+        .event-date-month {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+        
+        .event-details h4 {
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        .event-details p {
+            color: #666;
+            font-size: 0.8rem;
+            margin-bottom: 0;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .community-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .post-actions {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .post-attachments {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png" alt="FarmerEdu Logo"> FarmerEdu</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="machinery.html">Machinery</a></li>
+                    <li><a href="marketplace.html">Buyers</a></li>
+                    <li><a href="tutors.html">Tutors</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="profile.html">My Profile</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Log In</a>
+                <a href="register.html" class="btn btn-primary">Register</a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Farmer Community</h1>
+            <p>Connect with farmers, share knowledge, and grow together</p>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community-section">
+        <div class="container">
+            <div class="community-container">
+                <!-- Community Feed -->
+                <div class="community-feed">
+                    <!-- Post Form -->
+                    <div class="post-form-card">
+                        <textarea class="post-input" placeholder="Share your farming knowledge, ask a question, or post an update..."></textarea>
+                        <div class="post-actions">
+                            <div class="post-attachments">
+                                <div class="post-attachment">
+                                    <i class="fas fa-image"></i>
+                                    <span>Photo</span>
+                                </div>
+                                <div class="post-attachment">
+                                    <i class="fas fa-video"></i>
+                                    <span>Video</span>
+                                </div>
+                                <div class="post-attachment">
+                                    <i class="fas fa-link"></i>
+                                    <span>Link</span>
+                                </div>
+                                <div class="post-attachment">
+                                    <i class="fas fa-tag"></i>
+                                    <span>Tag</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary">Post</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Posts -->
+                    <div class="post-card">
+                        <div class="post-header">
+                            <div class="post-avatar">
+                                <img src="images/farmer-avatar.jpg" alt="User Avatar">
+                            </div>
+                            <div class="post-author">
+                                <h3>Sarah Johnson</h3>
+                                <p class="post-time">3 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p>Just implemented a new drip irrigation system that's saving us 30% on water usage! Has anyone else tried this method? Would love to hear your experiences.</p>
+                            <img src="images/drip-irrigation.jpg" alt="Drip Irrigation System" class="post-image">
+                        </div>
+                        <div class="post-footer">
+                            <div class="post-reactions">
+                                <div class="post-reaction">
+                                    <i class="fas fa-thumbs-up"></i>
+                                    <span>52 Likes</span>
+                                </div>
+                                <div class="post-reaction">
+                                    <i class="fas fa-comment"></i>
+                                    <span>18 Comments</span>
+                                </div>
+                                <div class="post-reaction">
+                                    <i class="fas fa-share"></i>
+                                    <span>Share</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Comments Section -->
+                        <div class="comments-section">
+                            <div class="comment">
+                                <div class="comment-avatar">
+                                    <img src="images/farmer-avatar-2.jpg" alt="User Avatar">
+                                </div>
+                                <div class="comment-content">
+                                    <p class="comment-author">Michael Brown</p>
+                                    <p class="comment-text">We installed a similar system last year and it's been a game-changer! Not only saving water but also reducing weed growth. What brand did you go with?</p>
+                                    <p class="comment-time">2 hours ago</p>
+                                </div>
+                            </div>
+                            
+                            <div class="comment">
+                                <div class="comment-avatar">
+                                    <img src="images/farmer-avatar-3.jpg" alt="User Avatar">
+                                </div>
+                                <div class="comment-content">
+                                    <p class="comment-author">Emily Wilson</p>
+                                    <p class="comment-text">I've been considering this for my small orchard. Did you install it yourself or hire professionals?</p>
+                                    <p class="comment-time">1 hour ago</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Comment Form -->
+                            <div class="comment-form">
+                                <div class="comment-form-avatar">
+                                    <img src="images/farmer-avatar.jpg" alt="User Avatar">
+                                </div>
+                                <div class="comment-input-container">
+                                    <input type="text" class="comment-input" placeholder="Write a comment...">
+                                    <button class="comment-submit"><i class="fas fa-paper-plane"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="post-card">
+                        <div class="post-header">
+                            <div class="post-avatar">
+                                <img src="images/farmer-avatar-4.jpg" alt="User Avatar">
+                            </div>
+                            <div class="post-author">
+                                <h3>Robert Davis</h3>
+                                <p class="post-time">Yesterday</p>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p>Looking for recommendations on organic pest control for tomato plants. We're seeing some leaf damage and want to address it without using chemical pesticides.</p>
+                        </div>
+                        <div class="post-footer">
+                            <div class="post-reactions">
+                                <div class="post-reaction">
+                                    <i class="fas fa-thumbs-up"></i>
+                                    <span>34 Likes</span>
+                                </div>
+                                <div class="post-reaction">
+                                    <i class="fas fa-comment"></i>
+                                    <span>27 Comments</span>
+                                </div>
+                                <div class="post-reaction">
+                                    <i class="fas fa-share"></i>
+                                    <span>Share</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Comments Section -->
+                        <div class="comments-section">
+                            <div class="comment">
+                                <div class="comment-avatar">
+                                    <img src="images/farmer-avatar-5.jpg" alt="User Avatar">
+                                </div>
+                                <div class="comment-content">
+                                    <p class="comment-author">Jennifer Lee</p>
+                                    <p class="comment-text">We've had great success with neem oil spray. Mix 2 tablespoons of neem oil with 1 gallon of water and a teaspoon of mild soap. Spray in the evening for best results.</p>
+                                    <p class="comment-time">Yesterday</p>
+                                </div>
+                            </div>
+                            
+                            <div class="comment">
+                                <div class="comment-avatar">
+                                    <img src="images/farmer-avatar-6.jpg" alt="User Avatar">
+                                </div>
+                                <div class="comment-content">
+                                    <p class="comment-author">David Thompson</p>
+                                    <p class="comment-text">Companion planting with basil and marigolds has worked well for us. They naturally repel many tomato pests.</p>
+                                    <p class="comment-time">Yesterday</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Comment Form -->
+                            <div class="comment-form">
+                                <div class="comment-form-avatar">
+                                    <img src="images/farmer-avatar.jpg" alt="User Avatar">
+                                </div>
+                                <div class="comment-input-container">
+                                    <input type="text" class="comment-input" placeholder="Write a comment...">
+                                    <button class="comment-submit"><i class="fas fa-paper-plane"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Community Sidebar -->
+                <div class="community-sidebar">
+                    <!-- Trending Topics -->
+                    <div class="sidebar-card">
+                        <h3>Trending Topics</h3>
+                        <div class="trending-topics">
+                            <div class="trending-topic">
+                                <div class="trending-topic-icon">
+                                    <i class="fas fa-seedling"></i>
+                                </div>
+                                <div class="trending-topic-details">
+                                    <h4>#OrganicFarming</h4>
+                                    <p>245 posts this week</p>
+                                </div>
+                            </div>
+                            
+                            <div class="trending-topic">
+                                <div class="trending-topic-icon">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="trending-topic-details">
+                                    <h4>#WaterConservation</h4>
+                                    <p>189 posts this week</p>
+                                </div>
+                            </div>
+                            
+                            <div class="trending-topic">
+                                <div class="trending-topic-icon">
+                                    <i class="fas fa-tractor"></i>
+                                </div>
+                                <div class="trending-topic-details">
+                                    <h4>#ModernFarming</h4>
+                                    <p>156 posts this week</p>
+                                </div>
+                            </div>
+                            
+                            <div class="trending-topic">
+                                <div class="trending-topic-icon">
+                                    <i class="fas fa-cloud-sun-rain"></i>
+                                </div>
+                                <div class="trending-topic-details">
+                                    <h4>#ClimateAdaptation</h4>
+                                    <p>132 posts this week</p>
+                                </div>
+                            </div>
+                            
+                            <div class="trending-topic">
+                                <div class="trending-topic-icon">
+                                    <i class="fas fa-apple-alt"></i>
+                                </div>
+                                <div class="trending-topic-details">
+                                    <h4>#CropDiversity</h4>
+                                    <p>98 posts this week</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Suggested Groups -->
+                    <div class="sidebar-card">
+                        <h3>Suggested Groups</h3>
+                        <div class="suggested-groups">
+                            <div class="group-card">
+                                <div class="group-avatar">
+                                    <img src="images/organic-group.jpg" alt="Organic Farmers Group">
+                                </div>
+                                <div class="group-details">
+                                    <h4>Organic Farmers Network</h4>
+                                    <p>3,245 members</p>
+                                    <a href="#" class="group-join">Join Group</a>
+                                </div>
+                            </div>
+                            
+                            <div class="group-card">
+                                <div class="group-avatar">
+                                    <img src="images/tech-group.jpg" alt="Agri-Tech Group">
+                                </div>
+                                <div class="group-details">
+                                    <h4>Agri-Tech Innovators</h4>
+                                    <p>1,876 members</p>
+                                    <a href="#" class="group-join">Join Group</a>
+                                </div>
+                            </div>
+                            
+                            <div class="group-card">
+                                <div class="group-avatar">
+                                    <img src="images/livestock-group.jpg" alt="Livestock Group">
+                                </div>
+                                <div class="group-details">
+                                    <h4>Sustainable Livestock</h4>
+                                    <p>2,134 members</p>
+                                    <a href="#" class="group-join">Join Group</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Upcoming Events -->
+                    <div class="sidebar-card">
+                        <h3>Upcoming Events</h3>
+                        <div class="upcoming-events">
+                            <div class="event-card">
+                                <div class="event-date">
+                                    <span class="event-date-day">15</span>
+                                    <span class="event-date-month">Jun</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Organic Farming Workshop</h4>
+                                    <p>Virtual Event • 10:00 AM</p>
+                                </div>
+                            </div>
+                            
+                            <div class="event-card">
+                                <div class="event-date">
+                                    <span class="event-date-day">22</span>
+                                    <span class="event-date-month">Jun</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Farmers Market Meetup</h4>
+                                    <p>Central Park • 9:00 AM</p>
+                                </div>
+                            </div>
+                            
+                            <div class="event-card">
+                                <div class="event-date">
+                                    <span class="event-date-day">30</span>
+                                    <span class="event-date-month">Jun</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Sustainable Irrigation Talk</h4>
+                                    <p>Virtual Event • 2:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="machinery.html">Machinery Rental</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Learn</h3>
+                    <ul>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="tutorials.html">Video Tutorials</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="login.html">Log In</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="profile.html">My Profile</a></li>
+                        <li><a href="settings.html">Settings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Subscribe to our Newsletter</h3>
+                    <p>Stay updated with farming tips, new courses, and community events</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 FarmerEdu. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

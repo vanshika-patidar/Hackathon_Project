@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - KrishiLink</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Profile Page Specific Styles */
+        .profile-header {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .profile-cover {
+            height: 200px;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('images/farm-cover.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            overflow: hidden;
+            position: absolute;
+            bottom: -75px;
+            left: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-info {
+            padding: 90px 30px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        
+        .profile-details h1 {
+            margin-bottom: 5px;
+        }
+        
+        .profile-title {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .profile-stat {
+            display: flex;
+            align-items: center;
+        }
+        
+        .profile-stat i {
+            color: #2c7744;
+            margin-right: 5px;
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .profile-tabs {
+            display: flex;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .profile-tablink {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background-color: white;
+            color: #333;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .profile-tablink:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .profile-tablink.active {
+            background-color: #2c7744;
+            color: white;
+        }
+        
+        .profile-tabcontent {
+            display: none;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        /* Post styles */
+        .post-form {
+            margin-bottom: 30px;
+        }
+        
+        .post-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: none;
+            margin-bottom: 15px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .post-attachments {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .post-attachment {
+            display: flex;
+            align-items: center;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .post-attachment:hover {
+            color: #2c7744;
+        }
+        
+        .post-attachment i {
+            margin-right: 5px;
+        }
+        
+        .post-item {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .post-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .post-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .post-author h3 {
+            margin-bottom: 0;
+            font-size: 1.1rem;
+        }
+        
+        .post-time {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .post-content {
+            margin-bottom: 15px;
+        }
+        
+        .post-image {
+            width: 100%;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        
+        .post-reactions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .post-reaction {
+            display: flex;
+            align-items: center;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .post-reaction:hover {
+            color: #2c7744;
+        }
+        
+        .post-reaction i {
+            margin-right: 5px;
+        }
+        
+        /* Activity styles */
+        .activity-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e6f4ea;
+            color: #2c7744;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .activity-details h3 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .activity-time {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Machinery and Marketplace items */
+        .user-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png" alt="KrishiLink Logo"> KrishiLink</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    
+                    <li><a href="machinery.html">Machinery</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="community.html" class="active">Community</a></li>
+                    <li><a href="tutors.html">Tutors</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <!-- <li><a href="profile.html" class="active">My Profile</a></li> -->
+                </ul>
+            </nav>
+            <div class="search-bar">
+                <input type="text" placeholder="Search...">
+                <button type="button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div class="auth-buttons">
+                <!-- This will be dynamically updated by auth.js -->
+                <a href="login.html" class="btn btn-outline">Log In</a>
+                <a href="register.html" class="btn btn-primary">Register</a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-cover">
+                    <div class="profile-avatar">
+                        <img src="images/farmer-avatar.jpg" alt="User Avatar">
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-details">
+                        <h1 id="profile-name">Loading...</h1>
+                        <p class="profile-title" id="profile-title">Loading...</p>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="profile-location">Loading...</span>
+                            </div>
+                            <div class="profile-stat">
+                                <i class="fas fa-user-friends"></i>
+                                <span id="profile-connections">0 Connections</span>
+                            </div>
+                            <div class="profile-stat">
+                                <i class="fas fa-star"></i>
+                                <span id="profile-rating">Not rated yet</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button id="edit-profile-btn" class="btn btn-outline" onclick="window.location.href='edit-profile.html'"><i class="fas fa-edit"></i> Edit Profile</button>
+                        <a href="#" class="btn btn-primary"><i class="fas fa-share-alt"></i> Share</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Tabs -->
+            <div class="profile-tabs">
+                <button class="profile-tablink active" onclick="openProfileTab(event, 'posts')">Posts</button>
+                <button class="profile-tablink" onclick="openProfileTab(event, 'activity')">Activity</button>
+                <button class="profile-tablink" onclick="openProfileTab(event, 'machinery')">My Machinery</button>
+                <button class="profile-tablink" onclick="openProfileTab(event, 'marketplace')">My Marketplace</button>
+                <button class="profile-tablink" onclick="openProfileTab(event, 'courses')">My Courses</button>
+            </div>
+            
+            <!-- Authentication Check Message -->
+            <div id="auth-check-message" style="display: none;" class="profile-tabcontent">
+                <div style="text-align: center; padding: 50px 20px;">
+                    <i class="fas fa-lock" style="font-size: 48px; color: #ccc; margin-bottom: 20px;"></i>
+                    <h2>Please Log In to View Your Profile</h2>
+                    <p>You need to be logged in to access your profile information.</p>
+                    <div style="margin-top: 30px;">
+                        <a href="login.html" class="btn btn-primary">Log In</a>
+                        <a href="register.html" class="btn btn-outline">Register</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Posts Tab -->
+            <div id="posts" class="profile-tabcontent" style="display: block;">
+                <div class="post-form">
+                    <textarea class="post-input" placeholder="Share an update, knowledge or ask a question..."></textarea>
+                    <div class="post-actions">
+                        <div class="post-attachments">
+                            <div class="post-attachment">
+                                <i class="fas fa-image"></i>
+                                <span>Photo</span>
+                            </div>
+                            <div class="post-attachment">
+                                <i class="fas fa-video"></i>
+                                <span>Video</span>
+                            </div>
+                            <div class="post-attachment">
+                                <i class="fas fa-link"></i>
+                                <span>Link</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary">Post</button>
+                    </div>
+                </div>
+                
+                <div class="posts-container">
+                    <div class="post-item">
+                        <div class="post-header">
+                            <div class="post-avatar">
+                                <img src="images/farmer-avatar.jpg" alt="User Avatar">
+                            </div>
+                            <div class="post-author">
+                                <h3>John Farmer</h3>
+                                <p class="post-time">2 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p>Just harvested our first batch of organic tomatoes for the season! The new crop rotation technique we implemented has really improved soil health and yield.</p>
+                            <img src="images/tomato-harvest.jpg" alt="Tomato Harvest" class="post-image">
+                        </div>
+                        <div class="post-footer">
+                            <div class="post-reactions">
+                                <div class="post-reaction">
+                                    <i class="fas fa-thumbs-up"></i>
+                                    <span>45 Likes</span>
+                                </div>
+                                <div class="post-reaction">
+                                    <i class="fas fa-comment"></i>
+                                    <span>12 Comments</span>
+                                </div>
+                                <div class="post-reaction">
+                                    <i class="fas fa-share"></i>
+                                    <span>Share</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="post-item">
+                        <div class="post-header">
+                            <div class="post-avatar">
+                                <img src="images/farmer-avatar.jpg" alt="User Avatar">
+                            </div>
+                            <div class="post-author">
+                                <h3>John Farmer</h3>
+                                <p class="post-time">2 days ago</p>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p>Has anyone tried the new organic pesticide from GreenFarm? Looking for reviews before I make the purchase.</p>
+                        </div>
+                        <div class="post-footer">
+                            <div class="post-reactions">
+                                <div class="post-reaction">
+                                    <i class="fas fa-thumbs-up"></i>
+                                    <span>23 Likes</span>
+                                </div>
+                                <div class="post-reaction">
+                                    <i class="fas fa-comment"></i>
+                                    <span>8 Comments</span>
+                                </div>
+                                <div class="post-reaction">
+                                    <i class="fas fa-share"></i>
+                                    <span>Share</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Activity Tab -->
+            <div id="activity" class="profile-tabcontent">
+                <div class="activity-container">
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h3>Listed 50kg Organic Potatoes for sale</h3>
+                            <p class="activity-time">Yesterday at 3:45 PM</p>
+                            <p>Price: $75 | Available for local pickup</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-tractor"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h3>Rented a Tractor from FarmEquip Co.</h3>
+                            <p class="activity-time">3 days ago</p>
+                            <p>Rental Period: May 15 - May 20</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h3>Completed "Advanced Crop Rotation" course</h3>
+                            <p class="activity-time">1 week ago</p>
+                            <p>Earned Certificate with 95% score</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h3>Connected with 5 new farmers</h3>
+                            <p class="activity-time">2 weeks ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- My Machinery Tab -->
+            <div id="machinery" class="profile-tabcontent">
+                <div class="section-header">
+                    <h2>My Machinery Listings</h2>
+                    <a href="machinery.html" class="btn btn-primary">Add New Machinery</a>
+                </div>
+                
+                <div class="user-items-grid">
+                    <div class="machinery-item">
+                        <div class="machinery-image">
+                            <img src="images/tractor.jpg" alt="Tractor">
+                            <span class="machinery-tag">AVAILABLE</span>
+                        </div>
+                        <div class="machinery-details">
+                            <h3>John Deere Tractor</h3>
+                            <div class="machinery-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> Farmville, CA</span>
+                                <span><i class="fas fa-calendar"></i> Available Now</span>
+                            </div>
+                            <p class="machinery-price">$150/day</p>
+                            <div class="machinery-actions">
+                                <a href="#" class="btn-small">Edit</a>
+                                <a href="#" class="btn-small">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="machinery-item">
+                        <div class="machinery-image">
+                            <img src="images/harvester.jpg" alt="Harvester">
+                            <span class="machinery-tag">RENTED</span>
+                        </div>
+                        <div class="machinery-details">
+                            <h3>Combine Harvester</h3>
+                            <div class="machinery-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> Farmville, CA</span>
+                                <span><i class="fas fa-calendar"></i> Available Jun 15</span>
+                            </div>
+                            <p class="machinery-price">$300/day</p>
+                            <div class="machinery-actions">
+                                <a href="#" class="btn-small">Edit</a>
+                                <a href="#" class="btn-small">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- My Marketplace Tab -->
+            <div id="marketplace" class="profile-tabcontent">
+                <div class="section-header">
+                    <h2>My Marketplace Listings</h2>
+                    <a href="marketplace.html" class="btn btn-primary">Add New Listing</a>
+                </div>
+                
+                <div class="user-items-grid">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <img src="images/organic-potatoes.jpg" alt="Organic Potatoes">
+                            <span class="product-tag">ORGANIC</span>
+                        </div>
+                        <div class="product-details">
+                            <h3>Organic Potatoes</h3>
+                            <div class="product-meta">
+                                <span><i class="fas fa-weight"></i> 50kg</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Farmville, CA</span>
+                            </div>
+                            <p class="product-price">$75</p>
+                            <div class="product-actions">
+                                <a href="#" class="btn-small">Edit</a>
+                                <a href="#" class="btn-small">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-item">
+                        <div class="product-image">
+                            <img src="images/fresh-eggs.jpg" alt="Fresh Eggs">
+                            <span class="product-tag">FREE RANGE</span>
+                        </div>
+                        <div class="product-details">
+                            <h3>Fresh Eggs</h3>
+                            <div class="product-meta">
+                                <span><i class="fas fa-box"></i> 30 dozen</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Farmville, CA</span>
+                            </div>
+                            <p class="product-price">$5/dozen</p>
+                            <div class="product-actions">
+                                <a href="#" class="btn-small">Edit</a>
+                                <a href="#" class="btn-small">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- My Courses Tab -->
+            <div id="courses" class="profile-tabcontent">
+                <div class="section-header">
+                    <h2>My Enrolled Courses</h2>
+                    <a href="courses.html" class="btn btn-primary">Browse More Courses</a>
+                </div>
+                
+                <div class="user-items-grid">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="images/soil-health.jpg" alt="Soil Health Course">
+                            <span class="course-tag">IN PROGRESS</span>
+                        </div>
+                        <div class="course-details">
+                            <h3>Soil Health Webinar</h3>
+                            <div class="course-progress">
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 75%;"></div>
+                                </div>
+                                <span>75% Complete</span>
+                            </div>
+                            <a href="course-details.html" class="btn-small">Continue</a>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="images/crop-rotation.jpg" alt="Crop Rotation Course">
+                            <span class="course-tag">COMPLETED</span>
+                        </div>
+                        <div class="course-details">
+                            <h3>Crop Rotation Techniques</h3>
+                            <div class="course-progress">
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 100%;"></div>
+                                </div>
+                                <span>100% Complete</span>
+                            </div>
+                            <a href="certificate.html" class="btn-small">View Certificate</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="machinery.html">Machinery Rental</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Learn</h3>
+                    <ul>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="tutorials.html">Video Tutorials</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="login.html">Log In</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="profile.html">My Profile</a></li>
+                        <li><a href="settings.html">Settings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Subscribe to our Newsletter</h3>
+                    <p>Stay updated with farming tips, new courses, and community events</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 KrishiLink. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/profile-functions.js"></script>
+    <script src="js/profile-edit.js"></script>
+    <script src="js/search.js"></script>
+    <script>
+        // Function to handle tab switching
+        function openProfileTab(event, tabName) {
+            // Hide all tab content
+            const tabcontent = document.getElementsByClassName('profile-tabcontent');
+            for (let i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = 'none';
+            }
+            
+            // Remove active class from all tab links
+            const tablinks = document.getElementsByClassName('profile-tablink');
+            for (let i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove('active');
+            }
+            
+            // Show the current tab and add active class to the button
+            document.getElementById(tabName).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

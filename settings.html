@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings - FarmerEdu</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Settings Page Specific Styles */
+        .settings-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .settings-sidebar {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        
+        .settings-nav {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .settings-nav-item {
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .settings-nav-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .settings-nav-item:hover {
+            background-color: #f5f5f5;
+            color: #2c7744;
+        }
+        
+        .settings-nav-item.active {
+            background-color: #e6f4ea;
+            color: #2c7744;
+        }
+        
+        .settings-content {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        .settings-section {
+            display: none;
+        }
+        
+        .settings-section.active {
+            display: block;
+        }
+        
+        .settings-section h2 {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: #2c7744;
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-info h3 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .notification-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .privacy-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .privacy-item:last-child {
+            border-bottom: none;
+        }
+        
+        .privacy-info h3 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .privacy-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .privacy-control select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .settings-sidebar {
+                margin-bottom: 20px;
+            }
+            
+            .settings-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .settings-nav-item {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+                padding: 10px;
+            }
+            
+            .settings-nav-item i {
+                margin-right: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png" alt="FarmerEdu Logo"> FarmerEdu</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="machinery.html">Machinery</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="tutors.html">Tutors</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <!-- <li><a href="profile.html">My Profile</a></li> -->
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <!-- This will be dynamically updated by auth.js -->
+                <a href="login.html" class="btn btn-outline">Log In</a>
+                <a href="register.html" class="btn btn-primary">Register</a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Settings Section -->
+    <section class="settings-section">
+        <div class="container">
+            <div class="settings-container">
+                <!-- Settings Sidebar -->
+                <div class="settings-sidebar">
+                    <div class="settings-nav">
+                        <div class="settings-nav-item active" onclick="openSettingsTab('profile-settings')">
+                            <i class="fas fa-user"></i> Profile
+                        </div>
+                        <div class="settings-nav-item" onclick="openSettingsTab('account-settings')">
+                            <i class="fas fa-user-cog"></i> Account
+                        </div>
+                        <div class="settings-nav-item" onclick="openSettingsTab('notification-settings')">
+                            <i class="fas fa-bell"></i> Notifications
+                        </div>
+                        <div class="settings-nav-item" onclick="openSettingsTab('privacy-settings')">
+                            <i class="fas fa-lock"></i> Privacy
+                        </div>
+                        <div class="settings-nav-item" onclick="openSettingsTab('payment-settings')">
+                            <i class="fas fa-credit-card"></i> Payment
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Settings Content -->
+                <div class="settings-content">
+                    <!-- Profile Settings -->
+                    <div id="profile-settings" class="settings-section active">
+                        <h2>Profile Settings</h2>
+                        <form id="profile-form">
+                            <div class="form-group">
+                                <label for="profile-image">Profile Image</label>
+                                <div class="profile-image-upload">
+                                    <img src="images/farmer-avatar.jpg" alt="Profile Image" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;">
+                                    <input type="file" id="profile-image" accept="image/*">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="full-name">Full Name</label>
+                                    <input type="text" id="full-name" value="John Farmer">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="user-type">User Type</label>
+                                    <select id="user-type">
+                                        <option value="farmer" selected>Farmer</option>
+                                        <option value="learner">Learner</option>
+                                        <option value="explorer">Explorer</option>
+                                        <option value="tutor">Tutor/Expert</option>
+                                        <option value="buyer">Buyer/Seller</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="headline">Headline</label>
+                                <input type="text" id="headline" value="Organic Farmer | Crop Specialist">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" value="Farmville, CA">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bio">Bio</label>
+                                <textarea id="bio">I'm an organic farmer with over 15 years of experience specializing in sustainable farming practices and crop rotation techniques. I grow a variety of vegetables and herbs using only organic methods.</textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="website">Website (Optional)</label>
+                                <input type="url" id="website" placeholder="https://yourwebsite.com">
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Account Settings -->
+                    <div id="account-settings" class="settings-section">
+                        <h2>Account Settings</h2>
+                        <form id="account-form">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" value="john.farmer@example.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" value="+1 (555) 123-4567">
+                            </div>
+                            
+                            <h3 style="margin-top: 30px; margin-bottom: 20px;">Change Password</h3>
+                            
+                            <div class="form-group">
+                                <label for="current-password">Current Password</label>
+                                <input type="password" id="current-password">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="new-password">New Password</label>
+                                    <input type="password" id="new-password">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="confirm-password">Confirm New Password</label>
+                                    <input type="password" id="confirm-password">
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Notification Settings -->
+                    <div id="notification-settings" class="settings-section">
+                        <h2>Notification Settings</h2>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h3>Email Notifications</h3>
+                                <p>Receive email notifications for important updates</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h3>New Messages</h3>
+                                <p>Get notified when you receive new messages</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h3>Connection Requests</h3>
+                                <p>Get notified when someone wants to connect with you</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h3>Machinery Rental Requests</h3>
+                                <p>Get notified when someone wants to rent your machinery</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h3>Marketplace Activity</h3>
+                                <p>Get notified about your marketplace listings</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h3>Course Updates</h3>
+                                <p>Get notified about updates to courses you're enrolled in</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h3>Marketing Emails</h3>
+                                <p>Receive promotional emails and special offers</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline">Reset to Default</button>
+                            <button type="button" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Privacy Settings -->
+                    <div id="privacy-settings" class="settings-section">
+                        <h2>Privacy Settings</h2>
+                        
+                        <div class="privacy-item">
+                            <div class="privacy-info">
+                                <h3>Profile Visibility</h3>
+                                <p>Control who can see your profile</p>
+                            </div>
+                            <div class="privacy-control">
+                                <select>
+                                    <option value="public">Everyone</option>
+                                    <option value="connections" selected>Connections Only</option>
+                                    <option value="private">Only Me</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="privacy-item">
+                            <div class="privacy-info">
+                                <h3>Contact Information</h3>
+                                <p>Control who can see your contact information</p>
+                            </div>
+                            <div class="privacy-control">
+                                <select>
+                                    <option value="public">Everyone</option>
+                                    <option value="connections" selected>Connections Only</option>
+                                    <option value="private">Only Me</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="privacy-item">
+                            <div class="privacy-info">
+                                <h3>Machinery Listings</h3>
+                                <p>Control who can see your machinery listings</p>
+                            </div>
+                            <div class="privacy-control">
+                                <select>
+                                    <option value="public" selected>Everyone</option>
+                                    <option value="connections">Connections Only</option>
+                                    <option value="private">Only Me</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="privacy-item">
+                            <div class="privacy-info">
+                                <h3>Marketplace Listings</h3>
+                                <p>Control who can see your marketplace listings</p>
+                            </div>
+                            <div class="privacy-control">
+                                <select>
+                                    <option value="public" selected>Everyone</option>
+                                    <option value="connections">Connections Only</option>
+                                    <option value="private">Only Me</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="privacy-item">
+                            <div class="privacy-info">
+                                <h3>Activity Feed</h3>
+                                <p>Control who can see your activity</p>
+                            </div>
+                            <div class="privacy-control">
+                                <select>
+                                    <option value="public">Everyone</option>
+                                    <option value="connections" selected>Connections Only</option>
+                                    <option value="private">Only Me</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline">Reset to Default</button>
+                            <button type="button" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Settings -->
+                    <div id="payment-settings" class="settings-section">
+                        <h2>Payment Settings</h2>
+                        
+                        <div class="form-group">
+                            <label for="payment-method">Default Payment Method</label>
+                            <select id="payment-method">
+                                <option value="credit-card" selected>Credit Card</option>
+                                <option value="paypal">PayPal</option>
+                                <option value="bank-transfer">Bank Transfer</option>
+                            </select>
+                        </div>
+                        
+                        <h3 style="margin-top: 30px; margin-bottom: 20px;">Credit Card Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" placeholder="**** **** **** 1234">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry-date">Expiry Date</label>
+                                <input type="text" id="expiry-date" placeholder="MM/YY">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="card-name">Name on Card</label>
+                            <input type="text" id="card-name" placeholder="John Farmer">
+                        </div>
+                        
+                        <h3 style="margin-top: 30px; margin-bottom: 20px;">Billing Address</h3>
+                        
+                        <div class="form-group">
+                            <label for="billing-address">Address</label>
+                            <input type="text" id="billing-address" placeholder="123 Farm Road">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="billing-city">City</label>
+                                <input type="text" id="billing-city" placeholder="Farmville">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="billing-state">State</label>
+                                <input type="text" id="billing-state" placeholder="CA">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="billing-zip">ZIP Code</label>
+                                <input type="text" id="billing-zip" placeholder="12345">
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline">Cancel</button>
+                            <button type="button" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="machinery.html">Machinery Rental</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Learn</h3>
+                    <ul>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="tutorials.html">Video Tutorials</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="login.html">Log In</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="profile.html">My Profile</a></li>
+                        <li><a href="settings.html">Settings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Subscribe to our Newsletter</h3>
+                    <p>Stay updated with farming tips, new courses, and community events</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 FarmerEdu. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Settings Tab Functionality
+        function openSettingsTab(tabId) {
+            // Hide all settings sections
+            const settingsSections = document.querySelectorAll('.settings-section');
+            settingsSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show the selected settings section
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update active state in navigation
+            const navItems = document.querySelectorAll('.settings-nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Add active class to clicked nav item
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
